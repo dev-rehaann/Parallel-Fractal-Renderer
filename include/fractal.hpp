@@ -7,6 +7,7 @@
 namespace fractal {
 
 enum class Type { Mandelbrot, Julia };
+enum class Schedule { Static, Dynamic };
 
 struct Config {
     int width = 1200;
@@ -20,6 +21,9 @@ struct Config {
 int escape_iterations(double x, double y, const Config& config);
 void render_rows(std::vector<std::uint8_t>& pixels, const Config& config,
                  int first_row, int row_count);
+void render_openmp(std::vector<std::uint8_t>& pixels, const Config& config,
+                   Schedule schedule, int threads, int chunk_size);
+int openmp_max_threads();
 void write_ppm(const std::string& path, const std::vector<std::uint8_t>& pixels,
                int width, int height);
 

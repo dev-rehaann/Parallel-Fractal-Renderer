@@ -5,8 +5,11 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(fractal_core src/fractal.cpp)
+find_package(OpenMP REQUIRED)
+
+add_library(fractal_core src/fractal.cpp src/openmp_renderer.cpp)
 target_include_directories(fractal_core PUBLIC include)
+target_link_libraries(fractal_core PUBLIC OpenMP::OpenMP_CXX)
 
 add_executable(fractal_renderer src/main.cpp)
 target_link_libraries(fractal_renderer PRIVATE fractal_core)
