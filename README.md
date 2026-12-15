@@ -8,7 +8,7 @@ affects parallel speedup and efficiency.
 
 - Sequential Mandelbrot and Julia rendering ✅
 - OpenMP static and dynamic row scheduling ✅
-- MPI master-worker row-block scheduling
+- MPI master-worker row-block scheduling ✅
 - Reproducible benchmarks and speedup graphs
 
 ## Build
@@ -18,8 +18,8 @@ cmake -S . -B build
 cmake --build build --config Release
 ```
 
-The project requires a C++17 compiler with OpenMP support. MPI support will be
-added in its milestone.
+The project requires a C++17 compiler with OpenMP support. CMake also builds
+`fractal_mpi` when it finds an MPI C++ implementation such as Open MPI or MPICH.
 
 ## Sequential usage
 
@@ -44,3 +44,14 @@ for later benchmark scripts.
 Static scheduling assigns one contiguous row range to each thread. Dynamic
 scheduling lets threads request new row chunks as they finish, reducing idle
 time when rows near the center of the fractal require more iterations.
+
+## MPI usage
+
+```bash
+mpiexec -n 5 ./build/fractal_mpi --width 1920 --height 1080 \
+  --max-iter 1000 --chunk 4 --output out/mandelbrot-mpi.ppm
+```
+
+Rank 0 is the coordinator and the remaining processes are workers. It sends a
+row block to each worker, receives completed pixels from whichever worker
+finishes first, and immediately assigns that worker the next block.

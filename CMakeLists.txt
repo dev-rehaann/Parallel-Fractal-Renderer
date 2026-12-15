@@ -14,6 +14,12 @@ target_link_libraries(fractal_core PUBLIC OpenMP::OpenMP_CXX)
 add_executable(fractal_renderer src/main.cpp)
 target_link_libraries(fractal_renderer PRIVATE fractal_core)
 
+find_package(MPI QUIET COMPONENTS CXX)
+if(MPI_CXX_FOUND)
+    add_executable(fractal_mpi src/mpi_main.cpp)
+    target_link_libraries(fractal_mpi PRIVATE fractal_core MPI::MPI_CXX)
+endif()
+
 if(MSVC)
     target_compile_options(fractal_renderer PRIVATE /W4)
 else()

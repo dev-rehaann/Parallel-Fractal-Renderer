@@ -42,6 +42,12 @@ int escape_iterations(double x, double y, const Config& config) {
 
 void render_rows(std::vector<std::uint8_t>& pixels, const Config& config,
                  int first_row, int row_count) {
+    const auto offset = static_cast<std::size_t>(first_row) * config.width * 3;
+    render_rows_into(pixels.data() + offset, config, first_row, row_count);
+}
+
+void render_rows_into(std::uint8_t* destination, const Config& config,
+                      int first_row, int row_count) {
     const int last_row = std::min(first_row + row_count, config.height);
     for (int row = first_row; row < last_row; ++row) {
         const double y = -1.5 + 3.0 * row / (config.height - 1);
@@ -50,8 +56,9 @@ void render_rows(std::vector<std::uint8_t>& pixels, const Config& config,
             const double x_max = config.type == Type::Mandelbrot ? 1.0 : 1.5;
             const double x = x_min + (x_max - x_min) * column / (config.width - 1);
             const int iterations = escape_iterations(x, y, config);
-            const auto offset = static_cast<std::size_t>((row * config.width + column) * 3);
-            colour_pixel(pixels.data() + offset, iterations, config.max_iterations);
+            const auto offset = static_cast<std::size_t>(
+                ((row - first_row) * config.width + column) * 3);
+            colour_pixel(destination + offset, iterations, config.max_iterations);
         }
     }
 }

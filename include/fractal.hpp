@@ -21,6 +21,8 @@ struct Config {
 int escape_iterations(double x, double y, const Config& config);
 void render_rows(std::vector<std::uint8_t>& pixels, const Config& config,
                  int first_row, int row_count);
+void render_rows_into(std::uint8_t* destination, const Config& config,
+                      int first_row, int row_count);
 void render_openmp(std::vector<std::uint8_t>& pixels, const Config& config,
                    Schedule schedule, int threads, int chunk_size);
 int openmp_max_threads();

@@ -1,0 +1,24 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MPI
+        run: sudo apt-get update && sudo apt-get install -y openmpi-bin libopenmpi-dev
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - name: Verify MPI image
+        run: |
+          ./build/fractal_renderer --width 160 --height 100 --max-iter 100 --output out/sequential.ppm
+          mpiexec -n 3 ./build/fractal_mpi --width 160 --height 100 --max-iter 100 --chunk 4 --output out/mpi.ppm
+          cmp out/sequential.ppm out/mpi.ppm

@@ -19,9 +19,12 @@ int main() {
 
     std::vector<std::uint8_t> static_pixels(pixels.size());
     std::vector<std::uint8_t> dynamic_pixels(pixels.size());
+    std::vector<std::uint8_t> block_pixels(pixels.size());
     fractal::render_openmp(static_pixels, config, fractal::Schedule::Static, 2, 1);
     fractal::render_openmp(dynamic_pixels, config, fractal::Schedule::Dynamic, 2, 1);
+    fractal::render_rows_into(block_pixels.data(), config, 0, config.height);
     assert(static_pixels == pixels);
     assert(dynamic_pixels == pixels);
+    assert(block_pixels == pixels);
     return 0;
 }
