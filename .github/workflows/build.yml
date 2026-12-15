@@ -25,5 +25,5 @@ jobs:
       - name: Verify MPI image
         run: |
           ./build/fractal_renderer --width 160 --height 100 --max-iter 100 --output out/sequential.ppm
-          mpiexec -n 3 ./build/fractal_mpi --width 160 --height 100 --max-iter 100 --chunk 4 --output out/mpi.ppm
+          mpiexec --oversubscribe -n 3 ./build/fractal_mpi --width 160 --height 100 --max-iter 100 --chunk 4 --output out/mpi.ppm
           cmp out/sequential.ppm out/mpi.ppm
