@@ -21,7 +21,9 @@ jobs:
       - name: Build
         run: cmake --build build --parallel
       - name: Test
-        run: ctest --test-dir build --output-on-failure
+        run: |
+          ctest --test-dir build --output-on-failure
+          python3 -m unittest tests/test_benchmark.py
       - name: Verify MPI image
         run: |
           ./build/fractal_renderer --width 160 --height 100 --max-iter 100 --output out/sequential.ppm

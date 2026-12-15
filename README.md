@@ -9,7 +9,7 @@ affects parallel speedup and efficiency.
 - Sequential Mandelbrot and Julia rendering ✅
 - OpenMP static and dynamic row scheduling ✅
 - MPI master-worker row-block scheduling ✅
-- Reproducible benchmarks and speedup graphs
+- Reproducible benchmarks and speedup graphs ✅
 
 ## Build
 
@@ -55,3 +55,24 @@ mpiexec -n 5 ./build/fractal_mpi --width 1920 --height 1080 \
 Rank 0 is the coordinator and the remaining processes are workers. It sends a
 row block to each worker, receives completed pixels from whichever worker
 finishes first, and immediately assigns that worker the next block.
+
+## Benchmark and graph
+
+OpenMP only:
+
+```bash
+python scripts/benchmark.py --renderer ./build/fractal_renderer \
+  --cores 1,2,4,8 --repeats 3
+```
+
+OpenMP and MPI:
+
+```bash
+python scripts/benchmark.py --renderer ./build/fractal_renderer \
+  --mpi-renderer ./build/fractal_mpi --cores 1,2,4,8 --repeats 3
+```
+
+The script writes raw measurements, speedup, and efficiency to
+`out/benchmark.csv`, then creates `out/speedup.svg` without third-party Python
+packages. See [the experiment and report guide](docs/REPORT_GUIDE.md) for the
+methodology and the load-balancing explanation.

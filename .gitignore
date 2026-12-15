@@ -3,4 +3,5 @@ out/
 *.ppm
 *.csv
 *.exe
+__pycache__/
 
